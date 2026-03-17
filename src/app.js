@@ -24,7 +24,9 @@ app.use(express.urlencoded({ extended: true }));
 if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
-
+app.get('/', (req, res) => {
+  res.redirect('/api/health'); // Ana sayfaya geleni sağlık kontrolüne yönlendir
+});
 // ── Sağlık Kontrol Endpoint'i ─────────────────
 app.get('/api/health', (req, res) => {
   res.json({
